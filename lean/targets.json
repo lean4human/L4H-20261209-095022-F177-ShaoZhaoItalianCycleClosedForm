@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-095022-F177-ShaoZhaoItalianCycleClosedForm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Find an explicit nonrecursive formula for $d_I(C_n,2n-j)$ for general $j$. The formula to establish in Lean is the finite binomial sum obtained by TrureTuring.\n\n$$\nd_I(C_n,2n-j)=Z(n,j)+A(n,j)+\\sum_{b=0}^{j}\\sum_{a=0}^{j}G(n,j,a,b).\n$$\n\nWrite $y_i=2-f(i)$ for the deficit at vertex $i$. With $r=j-n$ and $s=2n-j$, the term for deficit words without a zero is\n\n$$\nZ(n,j)=\n\\begin{cases}\n\\displaystyle \\frac ns\\binom sr, & 0\\le r,\\quad 2r\\le n,\\quad 0<s,\\\\\n0, & \\text{otherwise}.\n\\end{cases}\n$$\n\nFor repetitions of the deficit block $022$, set $A(n,j)=3$ if $3\\mid n$ and $3j=4n$, and $A(n,j)=0$ otherwise. To count the remaining deficit words, put $c=j-2a-4b$, $t=n-j+a+b$, and $m=t+b$ and use\n\n$$\nG(n,j,a,b)=\n\\begin{cases}\n\\displaystyle \\frac nm\\binom mb\\binom{c+t-1}{c}\\binom{c+t}{a}, & 0\\le c,\\quad 1\\le t,\\\\\n0, & \\text{otherwise}.\n\\end{cases}\n$$\n\nThe parameters $r,s,c,t,m$ are calculated in $\\mathbb{Z}$. Binomial coefficients are zero unless $0\\le v\\le u$ for $\\binom uv$. The displayed divisions are over $\\mathbb{Q}$.",
+          "title": "Shao–Zhao’s closed-form question for the Italian domination polynomial of cycles",
+          "value": "A single finite binomial sum gives every coefficient of the labelled cycle polynomial directly and also yields the count excluded from the unrestricted trinomial coefficient."
+        },
+        "zh": {
+          "statement": "对一般的亏量 $j$，求 $d_I(C_n,2n-j)$ 的显式非递推公式。Lean 目标是证明 TrureTuring 给出的有限二项式和\n\n$$\nd_I(C_n,2n-j)=Z(n,j)+A(n,j)+\\sum_{b=0}^{j}\\sum_{a=0}^{j}G(n,j,a,b).\n$$\n\n记顶点 $i$ 的亏量为 $y_i=2-f(i)$。令 $r=j-n$、$s=2n-j$。不含零的亏量词的贡献为\n\n$$\nZ(n,j)=\n\\begin{cases}\n\\displaystyle \\frac ns\\binom sr, & 0\\le r,\\quad 2r\\le n,\\quad 0<s,\\\\\n0, & \\text{其他情形}.\n\\end{cases}\n$$\n\n亏量块 $022$ 的重复词由 $A(n,j)$ 计数。当 $3\\mid n$ 且 $3j=4n$ 时取 $A(n,j)=3$，其他情形取 $A(n,j)=0$。对其余亏量词，令 $c=j-2a-4b$、$t=n-j+a+b$、$m=t+b$，相应求和项为\n\n$$\nG(n,j,a,b)=\n\\begin{cases}\n\\displaystyle \\frac nm\\binom mb\\binom{c+t-1}{c}\\binom{c+t}{a}, & 0\\le c,\\quad 1\\le t,\\\\\n0, & \\text{其他情形}.\n\\end{cases}\n$$\n\n参数 $r,s,c,t,m$ 在 $\\mathbb{Z}$ 中计算。二项式系数 $\\binom uv$ 在 $0\\le v\\le u$ 以外取零。上式中的除法在 $\\mathbb{Q}$ 中进行。",
+          "title": "Shao 与 Zhao 的循环图意大利支配多项式系数闭式问题",
+          "value": "一个有限二项式和统一给出带标号循环图意大利支配多项式的全部系数，并可由无约束的三项式系数求出被排除的亏量词数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pingping Shao",
+          "Chengye Zhao"
+        ],
+        "locator": "arXiv:2610.00108v1, §9, printed and PDF p. 29, fourth future-work bullet, “Deriving explicit closed forms for d_I(C_n, 2n−j) for general j”. 第 9 节，印刷页码与 PDF 第 29 页，未来工作第 4 项，求一般 j 的 d_I(C_n, 2n−j) 显式闭式。",
+        "path": "README.md",
+        "prior_credit": "Shao and Zhao pose the general-deficit question in §9. Their Corollary 3.2 gives the deficit condition, Remark 3.3 gives the exclusion identity, Lemma 3.4 gives the fixed-deficit polynomiality for sufficiently large cycles, and Theorem 7.1 gives explicit formulas for j = 0 through 4 when n ≥ 3 and for j = 5 when n ≥ 4. TrureTuring gives the finite binomial sum and proves it for all n ≥ 3 and 0 ≤ j ≤ 2n in CycleDeficit.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "e14d569aa32980d70f29d10c86354bb164357ab4",
+        "sha256": "52b27d2c10c34d0d32789a25d80db4d7875edea88cd7b7cceb2cea0466b4133a"
+      },
+      "state": "preparing",
+      "target_digest": "02ec00ff5ef0be1d5470d7e747f720f783335a6081cb737340eb23ea69b29dac"
+    }
+  }
 }
