@@ -24,6 +24,30 @@
           "value": "一个有限二项式和统一给出带标号循环图意大利支配多项式的全部系数，并可由无约束的三项式系数求出被排除的亏量词数。"
         }
       },
+      "review": {
+        "boundary_cases": "The triangle is included. At j = 0 the coefficient is one, and at j = 2n the constant zero label assignment fails the local rule so the coefficient is zero. The active branches have positive denominators by their guards.",
+        "correspondence": {
+          "conclusion": "The coefficient at weight 2n−j equals the sum of the zero-free term, the exceptional 022 term and the finite double sum for the remaining gap types.",
+          "correspondence": "Fin n fixes the vertex labels, finRotate and its inverse model the two neighbours, and Nat.card counts exactly the weighted subtype. The stated rational binomial expression is a concrete closed form. Subtracting it from T(n,j) gives the eliminated count in Remark 3.3.",
+          "definitions": "Definitions 1.1 and 1.2 count Italian dominating functions by their total label weight. Sections 2.1 and 2.2 define the cycle and local domination rule. Corollary 3.2 gives the equivalent cyclic deficit rule.",
+          "hypotheses": "The graph is a simple cycle with n ≥ 3. The deficit j is an integer between zero and 2n, and the counted functions take labels 0, 1 or 2 with neighbour sum at least two at each zero label.",
+          "reviewer": "site-review-pN7XpbBgxVJeCreW-GYtqkmZRFiBTWakeEI5e7Lrh1s",
+          "scope": "The identity covers all admissible deficits and all simple cycle sizes, including the source's low-deficit cases. Section 9 separately asks for a total-count recurrence and coefficient unimodality.",
+          "source_statement": "In arXiv:2610.00108v1, Section 9, p. 29, the fourth future-work bullet asks for explicit closed forms for d_I(C_n,2n−j) for general j using the exclusion-counting viewpoint of Theorem 7.1."
+        },
+        "dependencies": "The source correspondence uses Definitions 1.1, 1.2 and 2.1, Section 2.1, Corollary 3.2, Remark 3.3, Theorem 7.1 and Section 9. The frozen target imports Mathlib and the solution separately imports TrureTuring's pinned CycleDeficit module.",
+        "domains": "Natural cycle sizes at least three and deficits from zero through twice the size. The counted objects are functions Fin n → Fin 3 on labelled vertices. Signed parameters use integers and the sum uses rationals.",
+        "evidence": {
+          "audit_sha256": "6e9951fb58594f14aec6ab338a28afbe05110aed471ad2fde06fc1abafecfb3d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d799b99a4b6fbeea856cc418efb49bfc3c009b2e4894bf80c34ccc93f4c34414"
+        },
+        "nonvacuity": "Each simple cycle has the all-two label assignment at deficit zero, which gives coefficient one and an ordinary-gap term of one. Each n also permits j = n and the all-one label assignment.",
+        "preparer": "site-publication-e14d569aa32980d70f29d10c86354bb164357ab4",
+        "reviewer": "site-review-pN7XpbBgxVJeCreW-GYtqkmZRFiBTWakeEI5e7Lrh1s",
+        "source_sha256": "52b27d2c10c34d0d32789a25d80db4d7875edea88cd7b7cceb2cea0466b4133a",
+        "target_digest": "02ec00ff5ef0be1d5470d7e747f720f783335a6081cb737340eb23ea69b29dac"
+      },
       "source": {
         "authors": [
           "Pingping Shao",
@@ -35,7 +59,7 @@
         "revision": "e14d569aa32980d70f29d10c86354bb164357ab4",
         "sha256": "52b27d2c10c34d0d32789a25d80db4d7875edea88cd7b7cceb2cea0466b4133a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "02ec00ff5ef0be1d5470d7e747f720f783335a6081cb737340eb23ea69b29dac"
     }
   }
