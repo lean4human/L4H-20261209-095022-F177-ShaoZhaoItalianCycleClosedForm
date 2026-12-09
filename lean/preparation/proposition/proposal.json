@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The simple cycle $C_n$ has labelled vertices $0,\\ldots,n-1$ with neighbours $i-1$ and $i+1$ modulo $n$.",
+      "id": "cycle-domain",
+      "lean_fragment": "/-- Shao and Zhao, arXiv:2610.00108v1, §9, fourth direction. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n j : ℕ), 3 ≤ n → j ≤ 2 * n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An Italian dominating function is a map $f\\colon V(C_n)\\to\\{0,1,2\\}$ such that $f(i)=0$ implies $f(i-1)+f(i+1)\\ge 2$.",
+      "id": "italian-condition",
+      "lean_fragment": "def ShaoZhaoItalianCycle.isItalian {n : ℕ} (f : Fin n → Fin 3) : Prop :=\n  ∀ i, f i = 0 → 2 ≤ (f ((finRotate n).symm i)).val + (f (finRotate n i)).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its weight is $\\sum_i f(i)$. The coefficient $d_I(C_n,k)$ counts all such functions of weight $k$. Distinct functions on the labelled vertices are counted separately.",
+      "id": "weight-coefficient",
+      "lean_fragment": "noncomputable def ShaoZhaoItalianCycle.coefficient (n k : ℕ) : ℕ :=\n  Nat.card {f : Fin n → Fin 3 //\n    ShaoZhaoItalianCycle.isItalian f ∧ (∑ i : Fin n, (f i).val) = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 3$ and $0\\le j\\le 2n$ be integers.",
+      "id": "deficit-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n j : ℕ), 3 ≤ n → j ≤ 2 * n →\n    (ShaoZhaoItalianCycle.coefficient n (2 * n - j) : ℚ) =\n      ShaoZhaoItalianCycle.closedForm n j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $r,s,c,t,m$ are calculated in $\\mathbb{Z}$. Binomial coefficients are zero unless $0\\le v\\le u$ for $\\binom uv$. The displayed divisions are over $\\mathbb{Q}$.",
+      "id": "integer-and-rational-arithmetic",
+      "lean_fragment": "/-- Ordinary binomial coefficients extended by zero to negative indices. -/\ndef ShaoZhaoItalianCycle.binom (u v : ℤ) : ℚ :=\n  if 0 ≤ u ∧ 0 ≤ v then (Nat.choose u.toNat v.toNat : ℚ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $y_i=2-f(i)$ for the deficit at vertex $i$. With $r=j-n$ and $s=2n-j$, the term for deficit words without a zero is\n\n$$\nZ(n,j)=\n\\begin{cases}\n\\displaystyle \\frac ns\\binom sr, & 0\\le r,\\quad 2r\\le n,\\quad 0<s,\\\\\n0, & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "zero-free-deficits",
+      "lean_fragment": "def ShaoZhaoItalianCycle.zeroFree (n j : ℕ) : ℚ :=\n  let r : ℤ := (j : ℤ) - (n : ℤ)\n  let s : ℤ := 2 * (n : ℤ) - (j : ℤ)\n  if 0 ≤ r ∧ 2 * r ≤ (n : ℤ) ∧ 0 < s then\n    (n : ℚ) / (s : ℚ) * ShaoZhaoItalianCycle.binom s r\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For repetitions of the deficit block $022$, set $A(n,j)=3$ if $3\\mid n$ and $3j=4n$, and $A(n,j)=0$ otherwise. To count the remaining deficit words, put $c=j-2a-4b$, $t=n-j+a+b$, and $m=t+b$ and use",
+      "id": "exceptional-gaps",
+      "lean_fragment": "/-- The labelled shifts of repetitions of the deficit block `022`. -/\ndef ShaoZhaoItalianCycle.allExceptional (n j : ℕ) : ℚ :=\n  if n % 3 = 0 ∧ 3 * j = 4 * n then 3 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For repetitions of the deficit block $022$, set $A(n,j)=3$ if $3\\mid n$ and $3j=4n$, and $A(n,j)=0$ otherwise. To count the remaining deficit words, put $c=j-2a-4b$, $t=n-j+a+b$, and $m=t+b$ and use\n\n$$\nG(n,j,a,b)=\n\\begin{cases}\n\\displaystyle \\frac nm\\binom mb\\binom{c+t-1}{c}\\binom{c+t}{a}, & 0\\le c,\\quad 1\\le t,\\\\\n0, & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "ordinary-gaps",
+      "lean_fragment": "def ShaoZhaoItalianCycle.gapTerm (n j a b : ℕ) : ℚ :=\n  let c : ℤ := (j : ℤ) - 2 * (a : ℤ) - 4 * (b : ℤ)\n  let t : ℤ := (n : ℤ) - (j : ℤ) + (a : ℤ) + (b : ℤ)\n  let m : ℤ := t + (b : ℤ)\n  if 0 ≤ c ∧ 1 ≤ t then\n    (n : ℚ) / (m : ℚ) * ShaoZhaoItalianCycle.binom m (b : ℤ) *\n      ShaoZhaoItalianCycle.binom (c + t - 1) c * ShaoZhaoItalianCycle.binom (c + t) (a : ℤ)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Find an explicit nonrecursive formula for $d_I(C_n,2n-j)$ for general $j$. The formula to establish in Lean is the finite binomial sum obtained by TrureTuring.\n\n$$\nd_I(C_n,2n-j)=Z(n,j)+A(n,j)+\\sum_{b=0}^{j}\\sum_{a=0}^{j}G(n,j,a,b).\n$$",
+      "id": "closed-form-equality",
+      "lean_fragment": "/-- The finite binomial sum from TrureTuring's CycleDeficit formalization. -/\ndef ShaoZhaoItalianCycle.closedForm (n j : ℕ) : ℚ :=\n  ShaoZhaoItalianCycle.zeroFree n j + ShaoZhaoItalianCycle.allExceptional n j +\n    ∑ b ∈ Finset.range (j + 1), ∑ a ∈ Finset.range (j + 1), ShaoZhaoItalianCycle.gapTerm n j a b\n\n/-- Shao and Zhao, arXiv:2610.00108v1, §9, fourth direction. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n j : ℕ), 3 ≤ n → j ≤ 2 * n →\n    (ShaoZhaoItalianCycle.coefficient n (2 * n - j) : ℚ) =\n      ShaoZhaoItalianCycle.closedForm n j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Pingping Shao and Chengye Zhao, Counting Weight-k Italian Dominating Sets on Trees and Cycles, arXiv:2610.00108v1 (2026). §9, printed and PDF p. 29, fourth future-work bullet, “Deriving explicit closed forms for d_I(C_n, 2n−j) for general j”.",
+      "id": "source-attribution",
+      "lean_fragment": "/-- Shao and Zhao, arXiv:2610.00108v1, §9, fourth direction. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n j : ℕ), 3 ≤ n → j ≤ 2 * n →\n    (ShaoZhaoItalianCycle.coefficient n (2 * n - j) : ℚ) =\n      ShaoZhaoItalianCycle.closedForm n j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e14d569aa32980d70f29d10c86354bb164357ab4",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the labelled count as a sum of three types of deficit words and fixes the coefficient equality for all simple cycle sizes and all admissible deficits.",
+      "credit": "Pingping Shao and Chengye Zhao posed the general-deficit question in arXiv:2610.00108v1, Section 9, p. 29. Their Theorem 7.1 gives low-deficit cases. TrureTuring's CycleDeficit.result at 837f9c718ae0607cf45876459311ba4677717d22 proves the finite formula in full.",
+      "motivation": "An explicit coefficient formula evaluates any weight of the labelled cycle polynomial directly and identifies the deficit words excluded from the unrestricted trinomial coefficient.",
+      "statement": "Find an explicit nonrecursive formula for $d_I(C_n,2n-j)$ for general $j$. The formula to establish in Lean is the finite binomial sum obtained by TrureTuring.\n\n$$\nd_I(C_n,2n-j)=Z(n,j)+A(n,j)+\\sum_{b=0}^{j}\\sum_{a=0}^{j}G(n,j,a,b).\n$$\n\nWrite $y_i=2-f(i)$ for the deficit at vertex $i$. With $r=j-n$ and $s=2n-j$, the term for deficit words without a zero is\n\n$$\nZ(n,j)=\n\\begin{cases}\n\\displaystyle \\frac ns\\binom sr, & 0\\le r,\\quad 2r\\le n,\\quad 0<s,\\\\\n0, & \\text{otherwise}.\n\\end{cases}\n$$\n\nFor repetitions of the deficit block $022$, set $A(n,j)=3$ if $3\\mid n$ and $3j=4n$, and $A(n,j)=0$ otherwise. To count the remaining deficit words, put $c=j-2a-4b$, $t=n-j+a+b$, and $m=t+b$ and use\n\n$$\nG(n,j,a,b)=\n\\begin{cases}\n\\displaystyle \\frac nm\\binom mb\\binom{c+t-1}{c}\\binom{c+t}{a}, & 0\\le c,\\quad 1\\le t,\\\\\n0, & \\text{otherwise}.\n\\end{cases}\n$$\n\nThe parameters $r,s,c,t,m$ are calculated in $\\mathbb{Z}$. Binomial coefficients are zero unless $0\\le v\\le u$ for $\\binom uv$. The displayed divisions are over $\\mathbb{Q}$.",
+      "title": "Shao–Zhao’s closed-form question for the Italian domination polynomial of cycles"
+    },
+    "zh": {
+      "contribution": "目标按亏量词是否含零及其零间隔的类型建立有限二项式和，精确表达所有简单循环图和全部允许亏量的按权计数。",
+      "credit": "Pingping Shao 和 Chengye Zhao 在 arXiv:2610.00108v1 第 9 节第 29 页提出一般亏量的闭式问题，定理 7.1 给出低亏量公式。TrureTuring 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 CycleDeficit.result 中证明完整的有限和公式。",
+      "motivation": "显式闭式可以直接计算带标号循环图意大利支配多项式的任意权重系数，也可从无约束三项式系数中求出被排除的亏量词数。",
+      "statement": "对一般的亏量 $j$，求 $d_I(C_n,2n-j)$ 的显式非递推公式。Lean 目标是证明 TrureTuring 给出的有限二项式和\n\n$$\nd_I(C_n,2n-j)=Z(n,j)+A(n,j)+\\sum_{b=0}^{j}\\sum_{a=0}^{j}G(n,j,a,b).\n$$\n\n记顶点 $i$ 的亏量为 $y_i=2-f(i)$。令 $r=j-n$、$s=2n-j$。不含零的亏量词的贡献为\n\n$$\nZ(n,j)=\n\\begin{cases}\n\\displaystyle \\frac ns\\binom sr, & 0\\le r,\\quad 2r\\le n,\\quad 0<s,\\\\\n0, & \\text{其他情形}.\n\\end{cases}\n$$\n\n亏量块 $022$ 的重复词由 $A(n,j)$ 计数。当 $3\\mid n$ 且 $3j=4n$ 时取 $A(n,j)=3$，其他情形取 $A(n,j)=0$。对其余亏量词，令 $c=j-2a-4b$、$t=n-j+a+b$、$m=t+b$，相应求和项为\n\n$$\nG(n,j,a,b)=\n\\begin{cases}\n\\displaystyle \\frac nm\\binom mb\\binom{c+t-1}{c}\\binom{c+t}{a}, & 0\\le c,\\quad 1\\le t,\\\\\n0, & \\text{其他情形}.\n\\end{cases}\n$$\n\n参数 $r,s,c,t,m$ 在 $\\mathbb{Z}$ 中计算。二项式系数 $\\binom uv$ 在 $0\\le v\\le u$ 以外取零。上式中的除法在 $\\mathbb{Q}$ 中进行。",
+      "title": "Shao 与 Zhao 的循环图意大利支配多项式系数闭式问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-095022-F177-ShaoZhaoItalianCycleClosedForm",
+  "review_scope": {
+    "boundary_cases": "The triangle is included. At j = 0 the coefficient is one, and at j = 2n the constant zero label assignment fails the local rule so the coefficient is zero. The active branches have positive denominators by their guards.",
+    "correspondence": {
+      "conclusion": "The coefficient at weight 2n−j equals the sum of the zero-free term, the exceptional 022 term and the finite double sum for the remaining gap types.",
+      "correspondence": "Fin n fixes the vertex labels, finRotate and its inverse model the two neighbours, and Nat.card counts exactly the weighted subtype. The stated rational binomial expression is a concrete closed form. Subtracting it from T(n,j) gives the eliminated count in Remark 3.3.",
+      "definitions": "Definitions 1.1 and 1.2 count Italian dominating functions by their total label weight. Sections 2.1 and 2.2 define the cycle and local domination rule. Corollary 3.2 gives the equivalent cyclic deficit rule.",
+      "hypotheses": "The graph is a simple cycle with n ≥ 3. The deficit j is an integer between zero and 2n, and the counted functions take labels 0, 1 or 2 with neighbour sum at least two at each zero label.",
+      "reviewer": "site-review-pN7XpbBgxVJeCreW-GYtqkmZRFiBTWakeEI5e7Lrh1s",
+      "scope": "The identity covers all admissible deficits and all simple cycle sizes, including the source's low-deficit cases. Section 9 separately asks for a total-count recurrence and coefficient unimodality.",
+      "source_statement": "In arXiv:2610.00108v1, Section 9, p. 29, the fourth future-work bullet asks for explicit closed forms for d_I(C_n,2n−j) for general j using the exclusion-counting viewpoint of Theorem 7.1."
+    },
+    "dependencies": "The source correspondence uses Definitions 1.1, 1.2 and 2.1, Section 2.1, Corollary 3.2, Remark 3.3, Theorem 7.1 and Section 9. The frozen target imports Mathlib and the solution separately imports TrureTuring's pinned CycleDeficit module.",
+    "domains": "Natural cycle sizes at least three and deficits from zero through twice the size. The counted objects are functions Fin n → Fin 3 on labelled vertices. Signed parameters use integers and the sum uses rationals.",
+    "nonvacuity": "Each simple cycle has the all-two label assignment at deficit zero, which gives coefficient one and an ordinary-gap term of one. Each n also permits j = n and the all-one label assignment.",
+    "preparer": "site-publication-e14d569aa32980d70f29d10c86354bb164357ab4",
+    "reviewer": "site-review-pN7XpbBgxVJeCreW-GYtqkmZRFiBTWakeEI5e7Lrh1s",
+    "source_sha256": "52b27d2c10c34d0d32789a25d80db4d7875edea88cd7b7cceb2cea0466b4133a",
+    "target_digest": "02ec00ff5ef0be1d5470d7e747f720f783335a6081cb737340eb23ea69b29dac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pingping Shao",
+      "Chengye Zhao"
+    ],
+    "locator": "arXiv:2610.00108v1, §9, printed and PDF p. 29, fourth future-work bullet, “Deriving explicit closed forms for d_I(C_n, 2n−j) for general j”. 第 9 节，印刷页码与 PDF 第 29 页，未来工作第 4 项，求一般 j 的 d_I(C_n, 2n−j) 显式闭式。",
+    "path": "README.md",
+    "prior_credit": "Shao and Zhao pose the general-deficit question in §9. Their Corollary 3.2 gives the deficit condition, Remark 3.3 gives the exclusion identity, Lemma 3.4 gives the fixed-deficit polynomiality for sufficiently large cycles, and Theorem 7.1 gives explicit formulas for j = 0 through 4 when n ≥ 3 and for j = 5 when n ≥ 4. TrureTuring gives the finite binomial sum and proves it for all n ≥ 3 and 0 ≤ j ≤ 2n in CycleDeficit.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "e14d569aa32980d70f29d10c86354bb164357ab4",
+    "sha256": "52b27d2c10c34d0d32789a25d80db4d7875edea88cd7b7cceb2cea0466b4133a"
+  },
+  "source_digest": "52b27d2c10c34d0d32789a25d80db4d7875edea88cd7b7cceb2cea0466b4133a",
+  "sources": {
+    "README.md": {
+      "sha256": "52b27d2c10c34d0d32789a25d80db4d7875edea88cd7b7cceb2cea0466b4133a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Sigma\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Rat.Defs\nimport Mathlib.Logic.Equiv.Fin.Rotate\nimport Mathlib.SetTheory.Cardinal.Finite\n\nopen scoped BigOperators\n\n/-- Italian domination on a labelled simple cycle with at least three vertices. -/\ndef ShaoZhaoItalianCycle.isItalian {n : ℕ} (f : Fin n → Fin 3) : Prop :=\n  ∀ i, f i = 0 → 2 ≤ (f ((finRotate n).symm i)).val + (f (finRotate n i)).val\n\n/-- Count labelled Italian dominating functions of total weight `k`. -/\nnoncomputable def ShaoZhaoItalianCycle.coefficient (n k : ℕ) : ℕ :=\n  Nat.card {f : Fin n → Fin 3 //\n    ShaoZhaoItalianCycle.isItalian f ∧ (∑ i : Fin n, (f i).val) = k}\n\n/-- Ordinary binomial coefficients extended by zero to negative indices. -/\ndef ShaoZhaoItalianCycle.binom (u v : ℤ) : ℚ :=\n  if 0 ≤ u ∧ 0 ≤ v then (Nat.choose u.toNat v.toNat : ℚ) else 0\n\n/-- The contribution from deficit words without a zero. -/\ndef ShaoZhaoItalianCycle.zeroFree (n j : ℕ) : ℚ :=\n  let r : ℤ := (j : ℤ) - (n : ℤ)\n  let s : ℤ := 2 * (n : ℤ) - (j : ℤ)\n  if 0 ≤ r ∧ 2 * r ≤ (n : ℤ) ∧ 0 < s then\n    (n : ℚ) / (s : ℚ) * ShaoZhaoItalianCycle.binom s r\n  else 0\n\n/-- The labelled shifts of repetitions of the deficit block `022`. -/\ndef ShaoZhaoItalianCycle.allExceptional (n j : ℕ) : ℚ :=\n  if n % 3 = 0 ∧ 3 * j = 4 * n then 3 else 0\n\n/-- The contribution with at least one ordinary gap, `b` gaps of type `22`,\nand `a` twos in the ordinary gaps. -/\ndef ShaoZhaoItalianCycle.gapTerm (n j a b : ℕ) : ℚ :=\n  let c : ℤ := (j : ℤ) - 2 * (a : ℤ) - 4 * (b : ℤ)\n  let t : ℤ := (n : ℤ) - (j : ℤ) + (a : ℤ) + (b : ℤ)\n  let m : ℤ := t + (b : ℤ)\n  if 0 ≤ c ∧ 1 ≤ t then\n    (n : ℚ) / (m : ℚ) * ShaoZhaoItalianCycle.binom m (b : ℤ) *\n      ShaoZhaoItalianCycle.binom (c + t - 1) c * ShaoZhaoItalianCycle.binom (c + t) (a : ℤ)\n  else 0\n\n/-- The finite binomial sum from TrureTuring's CycleDeficit formalization. -/\ndef ShaoZhaoItalianCycle.closedForm (n j : ℕ) : ℚ :=\n  ShaoZhaoItalianCycle.zeroFree n j + ShaoZhaoItalianCycle.allExceptional n j +\n    ∑ b ∈ Finset.range (j + 1), ∑ a ∈ Finset.range (j + 1), ShaoZhaoItalianCycle.gapTerm n j a b\n\n/-- Shao and Zhao, arXiv:2610.00108v1, §9, fourth direction. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n j : ℕ), 3 ≤ n → j ≤ 2 * n →\n    (ShaoZhaoItalianCycle.coefficient n (2 * n - j) : ℚ) =\n      ShaoZhaoItalianCycle.closedForm n j\n",
+    "state": "preparing",
+    "target_digest": "02ec00ff5ef0be1d5470d7e747f720f783335a6081cb737340eb23ea69b29dac"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The triangle is included at n = 3. Cyclic indexing supplies both neighbours even at the first and last labels.",
+      "clause": "cycle-domain",
+      "conclusion": "For each admissible size the equality concerns the coefficient of the simple labelled cycle defined in Section 2.1.",
+      "definitions": "Fin n labels the vertices from 0 through n−1. Adding one to each index identifies this with the paper's vertex labelling from 1 through n.",
+      "dependencies": "The frozen Lean uses Fin and finRotate from Mathlib to identify the two neighbours without requiring a separate graph object.",
+      "hypotheses": "Section 2.1 defines a simple cycle for n ≥ 3. The target's size guard makes the cyclic predecessor and successor distinct neighbours.",
+      "nonvacuity": "The triangle and each larger cycle give actual graph instances. The constant function assigning two is available at every such size.",
+      "quantifiers": "The proposition ranges over every natural cycle size n with 3 ≤ n and every admissible deficit j for that size.",
+      "scope_and_credit": "Shao and Zhao specify the simple cycle in Section 2.1, p. 5, with vertex labels that differ only by the indexing offset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two neighbour labels equal to one meet the bound with equality. At a vertex carrying one or two the antecedent is false.",
+      "clause": "italian-condition",
+      "conclusion": "The predicate selects exactly the Italian dominating functions under Definition 2.1 specialized to a simple cycle.",
+      "definitions": "Fin 3 has values 0, 1 and 2. The .val projection makes the sum of the two neighbouring labels a natural number.",
+      "dependencies": "Section 2.2, p. 5, defines the local condition. The two neighbours from Section 2.1 account for the entire neighbour sum.",
+      "hypotheses": "The implication is triggered by f i = 0. Its consequent is 2 ≤ the predecessor label plus the successor label.",
+      "nonvacuity": "On C₃ the labelled assignment (0,1,1) satisfies the rule and the constant zero assignment violates it.",
+      "quantifiers": "For each function on Fin n, the universal test checks every vertex i that is assigned zero.",
+      "scope_and_credit": "The predicate follows Shao and Zhao's Definition 2.1 and treats each fixed vertex position as a separate part of the function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weight 2n has the sole assignment f ≡ 2. Weight zero is the zero polynomial coefficient since the only candidate, f ≡ 0, fails on C_n.",
+      "clause": "weight-coefficient",
+      "conclusion": "The natural cardinal is the coefficient d_I(C_n,k) from Definitions 1.1 and 1.2 and is cast to ℚ in the final equality.",
+      "definitions": "The weight is the sum of the natural labels over Fin n. Nat.card gives the cardinality of the finite subtype satisfying the local test and the weight equation.",
+      "dependencies": "Definitions 1.1, 1.2 and 2.1 give the coefficient, function and weight. Mathlib provides finite sums and Nat.card.",
+      "hypotheses": "Each counted function satisfies the Italian dominating condition and has total weight exactly k.",
+      "nonvacuity": "The all-two function contributes one term at weight 2n for every admissible n. Other admissible weights may have zero coefficient.",
+      "quantifiers": "For fixed n and k, the subtype ranges over all functions on the finite labelled carrier and counts each function that meets both tests.",
+      "scope_and_credit": "The paper counts assignments on V(C_n). The subtype distinguishes functions whose values differ at any labelled vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 0 the weight is 2n. At j = 2n the weight is zero, included using the zero coefficient convention.",
+      "clause": "deficit-range",
+      "conclusion": "The equality supplies the coefficient at every possible deficit of a length-n ternary word, with zero values for unattainable weights.",
+      "definitions": "The deficit word is formed by y_i = 2−f(i), so it has values in {0,1,2} and its sum is 2n minus the weight.",
+      "dependencies": "Corollary 3.2, p. 7, equates the deficit sum with j and gives the local constraint. Section 9, p. 29, asks for general j.",
+      "hypotheses": "The upper guard on j ensures natural subtraction has the ordinary mathematical value 2n−j. Naturality gives the lower bound.",
+      "nonvacuity": "The admissible triangle includes both endpoints and the intermediate case j = 4, where the paper's Example 8.4 gives coefficient six.",
+      "quantifiers": "The two natural parameters are universal, with n ≥ 3 and every 0 ≤ j ≤ 2n. Their values determine the weight 2n−j.",
+      "scope_and_credit": "The universal range includes the special cases of Theorem 7.1 and the full range of weights with positive coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative indices and lower indices above the upper index yield zero. At upper and lower index zero the value is one.",
+      "clause": "integer-and-rational-arithmetic",
+      "conclusion": "The extended binomial helper and rational products implement the manuscript's stated arithmetic for all three contributions.",
+      "definitions": "Nonnegative integer indices convert exactly to naturals. Nat.choose is zero when its lower argument exceeds its upper argument and its result is cast to ℚ.",
+      "dependencies": "The formula uses Mathlib's integers, rationals and Nat.choose. The source of the finite formula is the fixed CycleDeficit module.",
+      "hypotheses": "The helper tests nonnegativity of both indices before conversion. The separate guards in zeroFree and gapTerm ensure positive denominators.",
+      "nonvacuity": "The ordinary gap term at j = a = b = 0 uses valid nonnegative indices and a positive denominator for every n ≥ 3.",
+      "quantifiers": "The binomial helper accepts arbitrary integer upper and lower indices. The calling formulas use it at the indices calculated from each admissible n, j, a and b.",
+      "scope_and_credit": "The guarded arithmetic is part of TrureTuring's explicit solution to the authors' closed-form question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When j = n, the all-one deficit word is counted once. When j = 2n, s = 0 and the zero-free contribution vanishes.",
+      "clause": "zero-free-deficits",
+      "conclusion": "Choosing r of the s slots after the ones and marking a one gives n/s times the binomial coefficient choose(s,r).",
+      "definitions": "For a zero-free ternary deficit word, the number of twos is r = j−n and the number of ones is s = 2n−j.",
+      "dependencies": "Corollary 3.2 supplies the local deficit condition. The zero-free formula uses Mathlib binomial coefficients and the marking count in the fixed upstream proof.",
+      "hypotheses": "The local deficit constraint forces twos to be isolated in a word without zeros. The guard imposes r ≥ 0, r ≤ s and s > 0.",
+      "nonvacuity": "The zero-free all-one word at j = n meets the local deficit constraint at every admissible cycle length.",
+      "quantifiers": "There is one contribution Z(n,j) for each admissible pair n, j, covering all valid deficit words with no zero labels.",
+      "scope_and_credit": "The zero-free term is one of the three counts in TrureTuring's formula. The paper supplies the underlying deficit equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 and j = 4 the shifts of 022 contribute exactly three. A failed congruence or deficit equation gives zero.",
+      "clause": "exceptional-gaps",
+      "conclusion": "The three placements of the zero residue class modulo three give the three distinct labelled words counted by the term.",
+      "definitions": "A sequence of only those gaps is a repetition of 022. Each block contributes three vertices and total deficit four.",
+      "dependencies": "The repeating-block computation uses Corollary 3.2 and the exceptional case of the fixed CycleDeficit counting proof.",
+      "hypotheses": "The divisibility test n % 3 = 0 permits a whole number of blocks. The equation 3j = 4n fixes their total deficit.",
+      "nonvacuity": "For each positive multiple of three, the repeated block 022 satisfies the rule because every two has neighbour sum 2.",
+      "quantifiers": "A(n,j) covers all valid deficit words with a zero for which every gap after a zero is exactly the pair 22.",
+      "scope_and_credit": "TrureTuring contributes this labelled exceptional-block count as part of the closed form posed in Section 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 0, a = b = c = 0, t = m = n and the formula counts the all-zero deficit word once. When t = 0 the separate exceptional term handles the admissible repeated block.",
+      "clause": "ordinary-gaps",
+      "conclusion": "Choosing exceptional gap slots, distributing c ones among t gaps and choosing slots for a twos gives the three binomials. Counting a marked zero and dividing by m gives the factor n/m.",
+      "definitions": "Let a be the twos in ordinary gaps, b the gaps equal to 22, c the ones, t the ordinary gaps and m = t+b the zeros. The length and deficit equations give the displayed integer parameters.",
+      "dependencies": "Corollary 3.2 restricts consecutive twos to isolated 22 gaps bounded by zeros. The fixed RootedCycleGaps proof supplies the refined marking count.",
+      "hypotheses": "The guards enforce c ≥ 0 and t ≥ 1, so m is positive. An ordinary gap can be empty and otherwise has isolated twos with ones allowed between them.",
+      "nonvacuity": "All-zero deficit words belong to the ordinary-gap class, with every gap empty. This gives one realization at each n ≥ 3.",
+      "quantifiers": "The sum ranges over each a and b from 0 through j. Every mixed or ordinary gap configuration has a and b in this range since each contributes to j.",
+      "scope_and_credit": "The parameters, guard and binomial factors match the general-deficit construction in the pinned TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula includes j = 0 and j = 2n and the triangle at n = 3. In particular it covers d_I(C₃,1), where the paper's j = 5 formula assumes n ≥ 4.",
+      "clause": "closed-form-equality",
+      "conclusion": "The natural coefficient cast to ℚ equals the explicit finite binomial expression. In the paper's exclusion identity the eliminated count is T(n,j) minus this expression.",
+      "definitions": "The right side adds the zero-free contribution, the all-exceptional contribution and the contributions with at least one ordinary gap.",
+      "dependencies": "The frozen target depends on Mathlib. Section 3.2 gives the exclusion identity and the independently pinned CycleDeficit.result proves this entire equality.",
+      "hypotheses": "The proposition assumes only the simple cycle size and admissible deficit. The sum uses the term-wise arithmetic guards inside the definitions.",
+      "nonvacuity": "At n = 3 and j = 0 the equality has value one on both sides. For n = 3 and j = 4 the same count gives six, as in Example 8.4.",
+      "quantifiers": "For every n ≥ 3 and 0 ≤ j ≤ 2n the equality uses two finite sums, each over all natural indices from zero through j.",
+      "scope_and_credit": "Shao and Zhao pose the general closed-form question in Section 9. TrureTuring contributes the exact finite sum and general proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 7.1 gives cases j = 0 through 4 for n ≥ 3 and j = 5 for n ≥ 4. Lemma 3.4 concerns polynomiality for sufficiently large n at fixed j.",
+      "clause": "source-attribution",
+      "conclusion": "The formal proposition answers the authors' explicit closed-form question by specifying an expression and asserting its equality to the coefficient.",
+      "definitions": "The coefficient, simple cycle and deficit are the authors' definitions. The finite binomial formula is credited to TrureTuring in the frozen manuscript.",
+      "dependencies": "The archived arXiv v1 PDF gives the question on p. 29. Blueprint Theorem 1.7 and CycleDeficit.result at the fixed commit document the later formal answer.",
+      "hypotheses": "The n ≥ 3 and 0 ≤ j ≤ 2n hypotheses follow the simple cycle definition and the admissible weights of ternary functions.",
+      "nonvacuity": "The original paper supplies explicit values for small cycles and small deficits. The universal equality also applies to every other admissible pair.",
+      "quantifiers": "The fourth bullet asks for general j. The frozen declaration gives the identity uniformly on every admissible labelled cycle.",
+      "scope_and_credit": "Pingping Shao and Chengye Zhao posed the question in 2026. The repository-derived finite formula and proof are credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d799b99a4b6fbeea856cc418efb49bfc3c009b2e4894bf80c34ccc93f4c34414",
+  "repository": "lean4human/L4H-20261209-095022-F177-ShaoZhaoItalianCycleClosedForm",
+  "reviewer_operation": "site-review-pN7XpbBgxVJeCreW-GYtqkmZRFiBTWakeEI5e7Lrh1s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definitions 1.1 and 1.2 on p. 2 set the weight coefficient, and Section 2.1 and Definition 2.1 on p. 5 specify the labelled simple cycle and domination rule. Corollary 3.2 on p. 7 describes the exact deficit condition. The fourth future-work bullet on p. 29 requests the general-deficit closed form. The frozen target covers each labelled cycle size, the full deficit range, the weight subtype, and each of the three terms of a single finite nonrecursive expression. Remark 3.3, equation (2) on p. 9, then gives the excluded count by subtracting the expression from the unrestricted trinomial coefficient. Theorem 7.1 gives low-deficit cases and Lemma 3.4 states eventual fixed-deficit polynomiality. The pinned TrureTuring result gives the general formula and preserves the authors' credit for the question.",
+  "source_digest": "52b27d2c10c34d0d32789a25d80db4d7875edea88cd7b7cceb2cea0466b4133a",
+  "target_id": "proposition"
+}
